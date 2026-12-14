@@ -1,0 +1,584 @@
+
+/* =========================================
+   GENERAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #f6a6bd;
+    --dark-pink: #d95f86;
+    --light-pink: #fff0f4;
+    --cream: #fffaf5;
+    --text: #754b59;
+    --white: #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff1f4, #ffe4ec, #fff7ef);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+/* =========================================
+   SCREEN LAYOUT
+========================================= */
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.small-label {
+    display: inline-block;
+    color: var(--dark-pink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+/* =========================================
+   FLOATING HEARTS
+========================================= */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    color: #ed91ac;
+    opacity: 0;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.55;
+    }
+
+    85% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   ENVELOPE INTRODUCTION
+========================================= */
+
+.envelope-screen {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+}
+
+.intro-text h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 55px);
+    color: #bd5275;
+    margin-bottom: 12px;
+}
+
+.intro-text p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.hint {
+    font-size: 13px !important;
+    color: #b77b8e;
+    margin-top: 5px;
+}
+
+.envelope {
+    width: 240px;
+    height: 165px;
+    position: relative;
+    background: transparent;
+    margin: 20px auto;
+    perspective: 800px;
+    animation: envelopeBounce 2s ease-in-out infinite;
+}
+
+@keyframes envelopeBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #e990aa;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px #d77b9660;
+}
+
+.letter {
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    background: white;
+    top: 5%;
+    left: 7.5%;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    color: #bd5275;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    transition: transform 0.6s;
+}
+
+.letter small {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 12px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #f3a6bb;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 8px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65%;
+    background: #d97897;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.6s;
+    z-index: 3;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 32px;
+    z-index: 4;
+}
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.opened .letter {
+    transform: translateY(-95px);
+    z-index: 2;
+}
+
+.click-hint {
+    font-size: 13px;
+    color: #b77b8e;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* =========================================
+   INVITATION CARD
+========================================= */
+
+.invitation-card,
+.celebration-card {
+    width: 100%;
+    max-width: 590px;
+    padding: 45px 35px;
+    border-radius: 30px;
+    background: #ffffffed;
+    text-align: center;
+    box-shadow: 0 20px 60px #c86e8b24;
+    border: 1px solid #ffffff;
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.top-decoration {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--dark-pink);
+}
+
+.big-heart {
+    font-size: 85px;
+    color: #e77c9d;
+    line-height: 1.4;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.1);
+    }
+}
+
+.greeting {
+    font-size: 17px;
+    margin-bottom: 12px;
+    color: #b76c84;
+}
+
+.invitation-card h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 43px);
+    line-height: 1.2;
+    color: #bd5275;
+    margin-bottom: 18px;
+}
+
+.description {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 430px;
+    margin: 0 auto;
+    color: #876a75;
+}
+
+.question-decoration {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    font-size: 24px;
+    margin: 25px 0;
+}
+
+.response-question {
+    font-weight: 700;
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+/* =========================================
+   YES AND NO BUTTONS
+========================================= */
+
+.button-area {
+    width: 100%;
+    max-width: 390px;
+    height: 100px;
+    position: relative;
+    margin: 0 auto;
+}
+
+.yes-button,
+.no-button {
+    position: absolute;
+    top: 10px;
+    padding: 15px 27px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 800;
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+}
+
+.yes-button {
+    left: 50%;
+    transform: translateX(-110%);
+    background: linear-gradient(135deg, #e8799c, #d9507b);
+    color: white;
+    box-shadow: 0 8px 20px #e8799c50;
+    z-index: 3;
+}
+
+.yes-button:hover {
+    transform: translateX(-110%) scale(1.12);
+    box-shadow: 0 12px 25px #e8799c80;
+}
+
+.no-button {
+    left: calc(50% + 15px);
+    background: #f3e8ed;
+    color: #966d7d;
+    z-index: 4;
+}
+
+.no-button:hover {
+    background: #f8dce5;
+}
+
+.funny-message {
+    min-height: 25px;
+    margin-top: 8px;
+    color: #c16b88;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.tiny-note {
+    margin-top: 27px;
+    color: #b9a0aa;
+    font-size: 11px;
+}
+
+/* =========================================
+   CELEBRATION SCREEN
+========================================= */
+
+.celebration-card {
+    max-width: 610px;
+}
+
+.celebration-icon {
+    font-size: 65px;
+    margin-bottom: 18px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.celebration-card h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 42px);
+    color: #bd5275;
+    margin-bottom: 20px;
+}
+
+.celebration-message {
+    font-weight: 800;
+    color: #df658b;
+    margin-bottom: 15px;
+}
+
+.celebration-description {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #876a75;
+}
+
+.date-card {
+    background: #fff2f6;
+    padding: 24px;
+    border-radius: 20px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.date-card h2 {
+    text-align: center;
+    color: #bd5275;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.date-detail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 17px 0;
+}
+
+.date-detail > span {
+    font-size: 24px;
+}
+
+.date-detail strong {
+    font-size: 14px;
+    color: #b95778;
+}
+
+.date-detail p {
+    font-size: 13px;
+    color: #876a75;
+    margin-top: 4px;
+}
+
+.final-message {
+    font-weight: 700;
+    color: #d65c83;
+    margin-top: 20px;
+}
+
+.signature {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #a77c8b;
+    margin: 15px 0 25px;
+}
+
+.replay-button {
+    background: #f5e2e9;
+    color: #a84f70;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.replay-button:hover {
+    background: #edcada;
+    transform: scale(1.05);
+}
+
+/* =========================================
+   CONFETTI
+========================================= */
+
+.confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+    .screen {
+        padding: 22px 14px;
+    }
+
+    .invitation-card,
+    .celebration-card {
+        padding: 35px 20px;
+        border-radius: 23px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .big-heart {
+        font-size: 70px;
+    }
+
+    .button-area {
+        max-width: 340px;
+    }
+
+    .yes-button,
+    .no-button {
+        padding: 13px 20px;
+        font-size: 13px;
+    }
+
+    .yes-button {
+        transform: translateX(-110%);
+    }
+
+    .yes-button:hover {
+        transform: translateX(-110%) scale(1.08);
+    }
+
+    .no-button {
+        left: calc(50% + 10px);
+    }
+
+    .date-card {
+        padding: 20px 16px;
+    }
+
+    .intro-text h1 {
+        font-size: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+    

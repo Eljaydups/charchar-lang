@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise for Jeancel ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Decorative floating background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Opening Envelope Screen -->
+    <section class="screen envelope-screen" id="envelopeScreen">
+        <div class="intro-text">
+            <span class="small-label">A SPECIAL DELIVERY FOR YOU</span>
+            <h1>Hi Jeancel! 💌 HAHAHA yaga yaga jud ka ba?</h1>
+            <p>You have received a very important letter.</p>
+            
+        </div>
+
+        <button class="envelope" id="openEnvelope" aria-label="Open your letter">
+            <div class="letter">
+                <span>For Jeancel ❤️</span>
+                <small>Open me!</small>
+            </div>
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-front"></div>
+            <div class="envelope-heart">♥</div>
+        </button>
+
+        <p class="click-hint">Click the envelope to open your surprise!</p>
+    </section>
+
+    <!-- Main Invitation Screen -->
+    <section class="screen invitation-screen hidden" id="invitationScreen">
+        <div class="invitation-card">
+            <span class="top-decoration">🌷 A LITTLE QUESTION 🌷</span>
+
+            <div class="big-heart">♡</div>
+
+            <p class="greeting">Hello again, Jeancel!</p>
+
+            <h1>Would you go on a date with me?</h1>
+
+            <p class="description">
+                sugot na diha sge rakag awat2 AHAHAH 😭
+            </p>
+
+            <div class="question-decoration">
+                <span>💕</span>
+                <span>🌸</span>
+                <span>💕</span>
+            </div>
+
+            <p class="response-question">So... what's your answer?</p>
+
+            <div class="button-area" id="buttonArea">
+                <button class="yes-button" id="yesButton">
+                    YES! ❤️
+                </button>
+
+                <button class="no-button" id="noButton">
+                    NO 😭
+                </button>
+            </div>
+
+            <p class="funny-message" id="funnyMessage">
+                Choose wisely. My happiness is in your hands. 🥹
+            </p>
+
+            <p class="tiny-note">Made with a little courage and lots of HTML. ❤️</p>
+        </div>
+    </section>
+
+    <!-- Celebration Screen -->
+    <section class="screen celebration-screen hidden" id="celebrationScreen">
+        <div class="celebration-card">
+
+            <div class="celebration-icon">🥹💗</div>
+
+            <span class="small-label">OFFICIAL ANNOUNCEMENT</span>
+
+            <h1>WAIT... YOU SAID YES?!</h1>
+
+            <p class="celebration-message">
+                YOU JUST MADE SOMEONE'S DAY! 😭❤️
+            </p>
+
+            <p class="celebration-description">
+                I guess this means I finally get to take you on a date,
+                Jeancel!
+
+                Thank you for making this little website worth creating.
+                I promise to make our date a memorable one. 🌷
+            </p>
+
+            <div class="date-card">
+                <h2>Our Little Date Plan 💌</h2>
+
+                <div class="date-detail">
+                    <span>📅</span>
+                    <div>
+                        <strong>Date</strong>
+                        <p>To be decided together</p>
+                    </div>
+                </div>
+
+                <div class="date-detail">
+                    <span>⏰</span>
+                    <div>
+                        <strong>Time</strong>
+                        <p>Whenever you're available</p>
+                    </div>
+                </div>
+
+                <div class="date-detail">
+                    <span>📍</span>
+                    <div>
+                        <strong>Location</strong>
+                        <p>Bisag asa na basta kauban taka </p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="final-message">
+                Here's to a possible first date! 🥂💕
+            </p>
+
+            <p class="signature">— From me leo syempre  ❤️</p>
+
+            <button class="replay-button" id="replayButton">
+                Replay the surprise ↻
+            </button>
+        </div>
+    </section>
+
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
